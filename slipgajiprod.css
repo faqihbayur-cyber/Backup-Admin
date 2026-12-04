@@ -1,0 +1,399 @@
+/* ── SLIP GAJI PRODUKSI: DETAIL WRAPPER & PANEL ── */
+.slipgajiprod-detail-wrapper {
+  flex: 1;
+  padding: 0;
+  background: var(--bg-page);
+  overflow: hidden;
+  display: none;
+}
+.slipgajiprod-detail-wrapper.show {
+  display: flex;
+}
+.slipgajiprod-detail-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+.slipgajiprod-detail-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 20px;
+}
+.slipgajiprod-empty-icon {
+  font-size: 40px;
+  color: var(--border-card);
+  margin-bottom: 12px;
+}
+.slipgajiprod-empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.slipgajiprod-empty-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.slipgajiprod-detail-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Pendapatan khusus adminCabang: 2 kolom, kiri-kanan */
+#slipGajiProdPendapatanTable.slipgajiprod-pendapatan-2col thead th:last-child,
+#slipGajiProdPendapatanTable.slipgajiprod-pendapatan-2col tbody td:last-child {
+  text-align: right;
+}
+
+/* Bonus & Potongan: Keterangan kiri, Nominal kanan */
+#slipGajiProdBonusTable thead th:nth-child(2),
+#slipGajiProdBonusTable tbody td:nth-child(2),
+#slipGajiProdPotonganTable thead th:nth-child(2),
+#slipGajiProdPotonganTable tbody td:nth-child(2) {
+  text-align: right;
+}
+.slipgajiprod-detail-header {
+  background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-primary) 70%, var(--brand-mid) 100%);
+  color: var(--text-white);
+  position: relative; overflow: hidden;
+  flex-shrink: 0;
+  padding: 16px 16px 0;
+}
+
+.slipgajiprod-detail-header-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.slipgajiprod-detail-back-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--bg-hover);
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.slipgajiprod-detail-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.slipgajiprod-detail-nama {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.slipgajiprod-detail-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* ── FORM HEADER (per-pegawai) ── */
+.slipgajiprod-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.slipgajiprod-form-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.slipgajiprod-form-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.slipgajiprod-form-periode {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.slipgajiprod-saved-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(45,107,45,0.12);
+  color: #2d6b2d;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── CARD SECTION ── */
+.slipgajiprod-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.slipgajiprod-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-card);
+}
+.slipgajiprod-card-title i {
+  color: var(--brand-primary);
+  font-size: 13px;
+}
+
+/* ── TABLE (dipakai semua section: Pendapatan, Bonus, Potongan) ── */
+.slipgajiprod-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+}
+.slipgajiprod-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border-card);
+}
+.slipgajiprod-table tbody td {
+  padding: 11px 12px;
+  color: var(--text-primary);
+}
+.slipgajiprod-table tbody tr {
+  transition: background .1s;
+}
+.slipgajiprod-table tbody tr:not(:last-child) td {
+  border-bottom: 1px solid rgba(0,0,0,0.045);
+}
+.slipgajiprod-table tbody tr:hover td {
+  background: var(--bg-page);
+}
+.slipgajiprod-empty-cell {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+  padding: 20px 0 !important;
+}
+.slipgajiprod-total-row td {
+  font-weight: 700;
+  background: var(--brand-pale) !important;
+  color: var(--text-primary);
+}
+/* ── INPUT MANUAL DI TABEL PENDAPATAN (khusus adminCabang — Gaji Pokok) ── */
+#slipGajiProdPendapatanTable .slipgajiprod-input-nominal {
+  width: 100%;
+  border: 1px solid var(--border-card);
+  background: var(--bg-page);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: var(--text-primary);
+  padding: 6px 8px;
+  border-radius: 6px;
+  outline: none;
+  text-align: right;
+}
+#slipGajiProdPendapatanTable .slipgajiprod-input-nominal:focus {
+  border-color: var(--brand-primary);
+  background: var(--bg-hover);
+}
+#slipGajiProdPendapatanTable .slipgajiprod-input-nominal::placeholder {
+  color: var(--text-muted);
+}
+/* ── TABLE EDITABLE (Bonus & Potongan) ── */
+.slipgajiprod-table-editable input[type="text"],
+.slipgajiprod-table-editable input[type="number"] {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: var(--text-primary);
+  padding: 4px 6px;
+  border-radius: 6px;
+  outline: none;
+}
+.slipgajiprod-table-editable input:focus {
+  background: var(--bg-hover);
+}
+.slipgajiprod-table-editable input[readonly] {
+  color: var(--text-muted);
+  cursor: default;
+}
+.slipgajiprod-table-editable td:last-child {
+  width: 36px;
+  text-align: center;
+}
+.slipgajiprod-remove-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+}
+.slipgajiprod-remove-btn:hover {
+  background: rgba(176,60,60,0.12);
+  color: #b03c3c;
+}
+
+/* ── CATATAN ── */
+.slipgajiprod-catatan {
+  width: 100%;
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  resize: vertical;
+  outline: none;
+}
+
+/* ── TOTAL BAR ── */
+.slipgajiprod-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-mid));
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* ── SAVE BUTTON ── */
+.slipgajiprod-save-btn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-mid));
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.slipgajiprod-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* ── TOMBOL "+ Tambah Lainnya" (Slip Gaji Produksi) ── */
+.slipgajiprod-add-btn {
+  margin-top: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px dashed var(--border-card);
+  background: transparent;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+.slipgajiprod-add-btn:hover {
+  background: var(--brand-pale);
+}
+.slipgajiprod-single-card {
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border-card, rgba(0,0,0,0.08));
+  border-radius: 16px;
+  box-shadow: 0 2px 10px var(--shadow-sm, rgba(0,0,0,0.05));
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.slipgajiprod-single-card .slipgajiprod-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 16px 0;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-card);
+}
+.slipgajiprod-single-card .slipgajiprod-card:first-of-type {
+  padding-top: 0;
+}
+.slipgajiprod-single-card .slipgajiprod-form-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-card);
+  margin-bottom: 0;
+}
+.slipgajiprod-single-card #slipGajiProdPreviewWrap {
+  background: var(--bg-hover);
+  border: none;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .slipgajiprod-detail-wrapper {
+    padding: 0;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: var(--bg-page);
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+  }
+  .slipgajiprod-detail-wrapper.show {
+    display: flex !important;
+    transform: translateX(0);
+  }
+  .slipgajiprod-detail-panel {
+    border-radius: 0;
+  }
+  .slipgajiprod-single-card #slipGajiProdPreviewWrap {
+    margin-top: 16px;
+    margin-bottom: calc(16px + var(--bottom-nav-height, 64px) + env(safe-area-inset-bottom));
+  }
+}
